@@ -1,0 +1,44 @@
+{
+  "hooks": {
+    "Stop": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "terminal-notifier -title 'Claude Code' -subtitle '任务完成通知' -message 'Claude Code 已完成任务！' -sound default 2>/dev/null; afplay ~/.claude/sounds/打字机.aiff 2>/dev/null || true"
+          }
+        ]
+      }
+    ],
+    "Notification": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "terminal-notifier -title 'Claude Code 需要你的关注' -subtitle '等待确认或输入' -message 'Claude 正在等待你的操作' -sound default 2>/dev/null; afplay ~/.claude/sounds/拔刀声.aiff 2>/dev/null || true"
+          }
+        ]
+      }
+    ],
+    "PermissionRequest": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "afplay ~/.claude/sounds/拔刀声.aiff 2>/dev/null || true"
+          }
+        ]
+      }
+    ],
+    "StopFailure": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "terminal-notifier -title 'Claude Code 任务中断' -subtitle '执行出错或被中断' -message '请检查 Claude Code 状态' -sound default 2>/dev/null; afplay ~/.claude/sounds/窜天猴声音.aiff 2>/dev/null || true"
+          }
+        ]
+      }
+    ]
+  }
+}
